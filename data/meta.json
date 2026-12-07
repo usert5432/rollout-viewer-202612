@@ -1,0 +1,15 @@
+{
+  "title": "Circuit sizing rollouts",
+  "runs": {
+    "good_run6": {
+      "label": "Good run",
+      "tier": "good",
+      "source": "grpo_qwen3.5_4b_pdk_ranges_async"
+    },
+    "bad_run5": {
+      "label": "Bad run",
+      "tier": "bad",
+      "source": "grpo_qwen3.5_4b_pdk_ranges_async_infeasible_objective"
+    }
+  }
+}

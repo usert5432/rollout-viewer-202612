@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rollout Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1 id="title">Rollout Viewer</h1>
+    <nav id="run-tabs" class="run-tabs" aria-label="Runs"></nav>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="charts-h">
+      <div class="panel-head">
+        <h2 id="charts-h">Training progress <span class="muted">· every step · click a chart to jump</span></h2>
+        <div id="legend" class="legend"></div>
+      </div>
+      <div id="charts" class="charts"></div>
+    </section>
+
+    <section class="panel stepbar" aria-label="Step">
+      <button id="prev-step" class="btn" title="Previous step (←)">‹</button>
+      <input id="step-slider" type="range" min="0" max="0" value="0" aria-label="Step">
+      <button id="next-step" class="btn" title="Next step (→)">›</button>
+      <div class="step-label">Step <strong id="step-num">–</strong> <span class="muted" id="step-of"></span></div>
+      <div id="step-stats" class="step-stats"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel list-panel" aria-label="Rollouts">
+        <div class="filters" role="group" aria-label="Filter">
+          <button class="chip-btn" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip-btn" data-filter="pass" aria-pressed="false">Pass</button>
+          <button class="chip-btn" data-filter="fail" aria-pressed="false">Fail</button>
+          <button class="chip-btn" data-filter="error" aria-pressed="false">Error</button>
+        </div>
+        <div id="rollout-list" class="rollout-list"></div>
+      </section>
+      <section class="panel detail-panel" aria-label="Rollout detail">
+        <div id="detail" class="detail"><p class="muted">Pick a rollout.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
